@@ -2,6 +2,28 @@
   "plugin_id": "io.github.logsquirl.customfooter",
   "releases": [
     {
+      "version": "0.5.0",
+      "api_version": 1,
+      "release_notes": "Custom Footer v0.5.0",
+      "assets": [
+        {
+          "platform": "macos",
+          "download_url": "https://github.com/64x-lunicorn/LogSquirl-CustomFooter/releases/download/v0.5.0/logsquirl-custom-footer-0.5.0-macos-arm64.zip",
+          "sha256": "e1078279f4956a59eec92a3a1e856859119aa47e2abbad77e19628f438b1ea0b"
+        },
+        {
+          "platform": "linux",
+          "download_url": "https://github.com/64x-lunicorn/LogSquirl-CustomFooter/releases/download/v0.5.0/logsquirl-custom-footer-0.5.0-linux-x64.zip",
+          "sha256": "c4f4985e33841c4000737228598960973974934c5596e273667e05dcabc3586c"
+        },
+        {
+          "platform": "windows",
+          "download_url": "https://github.com/64x-lunicorn/LogSquirl-CustomFooter/releases/download/v0.5.0/logsquirl-custom-footer-0.5.0-windows-x64.zip",
+          "sha256": "5533e16643e95cbf3cee2bcd5cbb1d597330d929f1b3d0afa10fc6ec57938ab0"
+        }
+      ]
+    },
+    {
       "version": "0.4.0",
       "api_version": 1,
       "release_notes": "Custom Footer v0.4.0",

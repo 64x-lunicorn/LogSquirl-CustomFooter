@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-17
+
 ### Added
-- **A log file is read in the encoding LogSquirl reads it in** — on
-  LogSquirl 26.12 or later the footer, the editor's live preview and a
-  rule from a selected Log Line read the active file in the encoding
+- **A log file is read in the encoding LogSquirl reads it in** — the
+  footer, the editor's live preview and a rule from a selected Log Line
+  read the active file in the encoding
   LogSquirl uses for it: the one chosen in LogSquirl's *Encoding* menu,
   else the one it detected, also a UTF-16 file without a byte order mark,
   which LogSquirl guesses, and single-byte encodings such as windows-1252
@@ -18,9 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Lines match the Text View's. Choosing another encoding for the tab scans
   the file again in it. A rule from a selected line of a single-byte file
   measures the 64 KiB the footer reads in that encoding's bytes, so it
-  offers the whole part the footer reads. On older LogSquirl versions files
-  are read as before: UTF-16 with a byte order mark as UTF-16, everything
-  else as UTF-8.
+  offers the whole part the footer reads.
 - **UTF-16 log files with a byte order mark** — a file starting with a
   UTF-16LE (`FF FE`) or UTF-16BE (`FE FF`) byte order mark is read as
   UTF-16, as LogSquirl reads it: rules find their values, and the Log Line
@@ -30,8 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   takes its value only from the part of a long line the footer reads, the
   first 64 KiB (32 768 UTF-16 code units), and shows only that part.
   Before, such files were read as UTF-8, so rules
-  practically never matched and line numbers could differ. UTF-8 and
-  single-byte files are read as before.
+  practically never matched and line numbers could differ.
 - **Test a pattern in the Regex Lab** — **Test…** next to a rule's line
   pattern and value pattern opens it in LogSquirl's Regex Lab. Apply in
   the Lab writes the pattern into that rule as if typed, so validation and
@@ -42,8 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the rule to Advanced. The pattern goes to the rule the Lab was opened
   for, even if another rule is selected or the rule moved meanwhile, and
   is dropped if that rule was removed or the editor closed. One Lab is
-  open at a time. Needs LogSquirl 26.11; on 26.10 the buttons are disabled
-  with the tooltip "Needs LogSquirl 26.11 or later".
+  open at a time.
 - **Go to the Log Line of a value** — double-click a value in the footer,
   or choose "Go to Log Line" in its context menu (also reached with the
   context menu key), and LogSquirl selects the line the value was found in
@@ -53,9 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scan after a truncation or rotation. If the line is no longer there, a
   short "Could not go to Log Line …" tooltip says so. A value's tooltip
   names its Log Line. A double-click copies the value too, as its first
-  click does. Needs LogSquirl 26.11; on 26.10 the values only copy, as
-  before.
-- **Rule from a selected line** — on LogSquirl 26.11, select the Log Line
+  click does.
+- **Rule from a selected line** — select the Log Line
   with the value and choose *Plugins → Custom Footer → Rule from Selected
   Line…*, or **From selected line…** in the rule editor. The editor opens
   with a new rule in simple mode and shows the line: click where the value
@@ -66,9 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   value also appears earlier in the line, says why, and the editor says
   when an earlier Log Line in the file supplies the value. Of several
   selected lines the first is used. Without a selection or an open Log
-  File, a message says what to do. On LogSquirl 26.11 the editor moves to
-  *Plugins → Custom Footer → Edit Rules…*; on LogSquirl 26.10 the action is
-  not offered, and the menu stays *Plugins → Custom Footer…*.
+  File, a message says what to do. The editor moves from
+  *Plugins → Custom Footer…* to *Plugins → Custom Footer → Edit Rules…*.
 - **Environment and User templates** — two more templates in simple mode:
   Environment, the word after `env:` (`env: prod`, `env: staging`), and
   User, the word after `user:`. Adjust the text to your log.
@@ -138,6 +134,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   12.30s`) without the `=` around it, in advanced mode.
 
 ### Changed
+- **Requires LogSquirl 26.12.0 or later.** This release is built with the
+  Qt of LogSquirl 26.12.0 (Qt 6.12.1) and against its plugin API; an older
+  LogSquirl cannot load it. On LogSquirl 26.10, stay on 0.4.0.
 - **Template groups, and several templates at once** — **From template…**
   lists the templates under their group: Version, Build number, Serial
   number, Environment, User, Log start and `key=value` under *General*,
@@ -189,12 +188,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   line pattern, value pattern, end character. The preview of a rule with
   an invalid pattern says so in the same words, and the template dialog's
   note about an alternative no longer counts rules the footer skips.
-- **Host functions of LogSquirl 26.11** — the plugin is built against the
-  plugin API of LogSquirl 26.11 and learns whether the running LogSquirl
-  offers the Regex Lab, Go to line and the selected Log Lines, which
-  upcoming features need. It still runs on LogSquirl 26.10, without them.
-  The LogSquirl log says which ones it found (`Custom Footer plugin ready.
-  Host functions: …`); nothing else changes for users.
+- **Host functions** — the plugin learns which functions the running
+  LogSquirl offers (the Regex Lab, Go to line, the selected Log Lines and
+  a Log File's encoding), and the LogSquirl log says which ones it found
+  (`Custom Footer plugin ready. Host functions: …`).
 
 ### Fixed
 - **The live preview kept an old value** — once the rule editor's preview

@@ -46,6 +46,8 @@ in the footer.
 
 ## Install
 
+Requires LogSquirl 26.12.0 or later.
+
 ### From LogSquirl
 
 *Plugins → Browse Plugins…* → **Custom Footer** → **Install**. The archive is
@@ -78,8 +80,7 @@ After installing, restart LogSquirl or re-scan via *Plugins → Manage Plugins�
 
 ## Configuration
 
-Rules are edited in *Plugins → Custom Footer…* (on LogSquirl 26.11,
-*Plugins → Custom Footer → Edit Rules…*). The dialog lists the rules on the
+Rules are edited in *Plugins → Custom Footer → Edit Rules…*. The dialog lists the rules on the
 left, each with its enabled check box, key and line pattern, with buttons to
 add (also from a template or a selected Log Line), remove, reorder, import
 and export them. The panel on the right shows the selected rule: its key,
@@ -157,8 +158,6 @@ changes nothing.
   apply or cancel it. The pattern goes to the rule you opened the Lab for,
   even if you select another rule or move it meanwhile. If you remove that
   rule, or close the editor, before applying, the Lab's pattern is not used.
-- Test… needs LogSquirl 26.11 or later. On older versions it is disabled
-  and says so in its tooltip; everything else works as before.
 
 ### Rule templates
 
@@ -271,9 +270,8 @@ and Device serial number.
 
 ### Rule from a selected line
 
-On LogSquirl 26.11 or later, select the Log Line that holds the value and
-choose *Plugins → Custom Footer → Rule from Selected Line…*. (There the
-editor itself is *Plugins → Custom Footer → Edit Rules…*.) The rule editor
+Select the Log Line that holds the value and
+choose *Plugins → Custom Footer → Rule from Selected Line…*. The rule editor
 opens, or comes forward with your edits kept, with a new rule in simple
 mode, and shows the line above the rule's fields. Click where the value
 starts, or mark the value with the mouse:
@@ -307,9 +305,7 @@ editor says so. The editor's **From selected line…** button does the same
 with the line selected when the editor opened: while the editor is open,
 LogSquirl's window, and so its selection, cannot change. Without a selected
 line or an open Log File, a message says what to do. While the Regex Lab is
-open for the editor, marks in the line are not taken. LogSquirl 26.10 does
-not offer the selected line: there the menu has *Plugins → Custom Footer…*
-as before, and the button is not shown.
+open for the editor, marks in the line are not taken.
 
 ### How rules are applied
 
@@ -344,30 +340,24 @@ as before, and the button is not shown.
   Value", and "Copy All" for every key and value shown, one per line. A
   value longer than 100 characters is shown cut off with "…", in the footer
   and its tooltip; copying it still copies all of it.
-- **Go to the Log Line of a value** (LogSquirl 26.11 or later) by
+- **Go to the Log Line of a value** by
   double-clicking it, or with "Go to Log Line" in its context menu (with
   the keyboard: Tab to the value and press the context menu key). LogSquirl
   selects the line the value was found in and scrolls to it in the tab in
   front; the tooltip of a value names that line. For a key that several
   rules share, it is the line that supplied the shown value. If the line is
   no longer in the file, a short tooltip says so. A double-click copies
-  the value too, as its first click does. On LogSquirl 26.10 the values
-  only copy.
+  the value too, as its first click does.
 - A scan stops after `scan/maxLines` lines (default 100000, `0` for no
   limit) and never reads more than 64 MiB; lines longer than 64 KiB are
   matched against their start.
-- **Encodings:** on LogSquirl 26.12 or later, a log file is read in the
+- **Encodings:** a log file is read in the
   encoding LogSquirl reads it in: the one chosen in its *Encoding* menu,
   else the one it detected, also for a UTF-16 file without a byte order
   mark, or a single-byte encoding such as windows-1252. Values are found
   and decoded as LogSquirl shows them, and their Log Lines match
   LogSquirl's, in the footer and in the editor's preview. Choosing another
-  encoding for the tab scans the file again in it. On older LogSquirl
-  versions, UTF-16 files that start with a byte order mark (UTF-16LE
-  `FF FE` or UTF-16BE `FE FF`) are read as UTF-16, and every other file as
-  UTF-8: a UTF-16 file without a byte order mark, or one in an encoding
-  chosen in LogSquirl, then rarely matches, and its Log Lines can differ
-  from LogSquirl's.
+  encoding for the tab scans the file again in it.
 
 ### INI Format (internal)
 
